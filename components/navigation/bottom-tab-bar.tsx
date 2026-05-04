@@ -7,10 +7,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Colors, Radius, Shadows, Spacing, Typography } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
-type TabName = 'chat' | 'agenda' | 'profile';
+type KnownTabName = 'chat' | 'agenda' | 'profile' | 'index' | 'explore';
 
 const TAB_CONFIG: Record<
-  TabName,
+  KnownTabName,
   {
     label: string;
     icon: React.ComponentProps<typeof MaterialIcons>['name'];
@@ -20,6 +20,8 @@ const TAB_CONFIG: Record<
   chat: { label: 'Chat', icon: 'chat-bubble-outline', badge: 3 },
   agenda: { label: 'Agenda', icon: 'calendar-today' },
   profile: { label: 'Profil', icon: 'person-outline' },
+  index: { label: 'Chat', icon: 'chat-bubble-outline', badge: 3 },
+  explore: { label: 'Agenda', icon: 'calendar-today' },
 };
 
 export function BottomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
@@ -32,7 +34,11 @@ export function BottomTabBar({ state, descriptors, navigation }: BottomTabBarPro
       <View style={[styles.tabBar, { backgroundColor: palette.surface, borderTopColor: palette.border }]}>
         {state.routes.map((route, index) => {
           const isFocused = state.index === index;
-          const tab = TAB_CONFIG[route.name as TabName];
+          const tab =
+            TAB_CONFIG[route.name as KnownTabName] ?? {
+              label: route.name,
+              icon: 'radio-button-unchecked',
+            };
 
           const onPress = () => {
             const event = navigation.emit({
